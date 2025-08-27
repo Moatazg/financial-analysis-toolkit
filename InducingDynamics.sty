@@ -1,0 +1,107 @@
+\documentclass{article}
+\usepackage{amsmath}
+
+\begin{document}
+
+The general form of a controlled dynamical system is:
+\[
+\dot{x}(t) = f(x(t), u(t)).
+\]
+
+If we linearize this system around an equilibrium point \( (x_0, u_0) \), we obtain:
+\[
+\dot{x}(t) \approx A(x(t) - x_0) + B(u(t) - u_0),
+\]
+where
+\[
+A = \left. \frac{\partial f}{\partial x} \right|_{(x_0, u_0)}, \quad
+B = \left. \frac{\partial f}{\partial u} \right|_{(x_0, u_0)}.
+\]
+
+By shifting variables (i.e., defining \( \tilde{x} = x - x_0 \), \( \tilde{u} = u - u_0 \)), we can write the system in the standard linear control form:
+\[
+\dot{x}(t) = Ax(t) + Bu(t).
+\]
+
+Thus, the linear system \( \dot{x} = Ax + Bu \) is a local linear approximation of the general nonlinear system \( \dot{x} = f(x, u) \). This approximation enables the use of linear control theory techniques near the operating point.
+
+\section*{Variation of Optimal Control Functional Without Dynamics}
+
+Consider the optimal control functional:
+\[
+\mathcal{J}[x, u] = \int_0^T L(x(t), u(t))\, dt,
+\]
+typically minimized subject to a dynamical constraint:
+\[
+\dot{x}(t) = f(x(t), u(t)).
+\]
+
+Now suppose we \emph{do not} impose this constraint and treat \( x(t) \) and \( u(t) \) as independent variables. Then, for a perturbation:
+\[
+x_\varepsilon(t) = x(t) + \varepsilon \eta(t), \quad u_\varepsilon(t) = u(t) + \varepsilon \nu(t),
+\]
+the first variation of \( \mathcal{J} \) is given by:
+\[
+\delta \mathcal{J} = \int_0^T \left( \frac{\partial L}{\partial x}(x(t), u(t)) \, \eta(t)
++ \frac{\partial L}{\partial u}(x(t), u(t)) \, \nu(t) \right) dt.
+\]
+
+Since \( \eta(t) \) and \( \nu(t) \) are arbitrary (with \( \eta(0) = \eta(T) = 0 \)), the necessary conditions for extremality are:
+\[
+\frac{\partial L}{\partial x}(x(t), u(t)) = 0, \quad 
+\frac{\partial L}{\partial u}(x(t), u(t)) = 0, \quad \text{for all } t \in [0, T].
+\]
+
+These conditions correspond to \emph{pointwise} minimization of \( L(x, u) \) at each instant \( t \). In the absence of a dynamical constraint, the problem reduces to a sequence of uncoupled static optimization problems over time.
+
+\bigskip
+
+\textbf{Conclusion:} Without a dynamic constraint, optimal control becomes a degenerate problem — minimizing \( L(x,u) \) independently at each time, without any temporal coherence. The dynamical constraint \( \dot{x} = f(x, u) \) is essential to induce structure and temporal coupling in the optimization problem.
+
+\section*{Comparing Free and Constrained Optimal Control}
+
+We consider the optimal control functional:
+\[
+\mathcal{J}[x, u] = \int_0^T L(x(t), u(t))\, dt.
+\]
+
+\subsection*{1. Without Dynamics (\( \dot{x} = f(x, u) \) not imposed)}
+
+We assume \( x(t) \) and \( u(t) \) are independent and compute the first variation:
+\[
+\delta \mathcal{J} = \int_0^T \left( \frac{\partial L}{\partial x} \, \eta(t)
++ \frac{\partial L}{\partial u} \, \nu(t) \right) dt.
+\]
+Since \( \eta(t), \nu(t) \) are arbitrary, the necessary conditions are:
+\[
+\frac{\partial L}{\partial x} = 0, \quad \frac{\partial L}{\partial u} = 0.
+\]
+
+\textbf{Interpretation:} The optimization is pointwise in time. There is no dynamical system being controlled — just a static minimization at each \( t \).
+
+\subsection*{2. With Dynamics (\( \dot{x} = f(x, u) \) imposed)}
+
+To account for the dynamical constraint, we introduce a Lagrange multiplier \( p(t) \in \mathbb{R}^n \), and define the Hamiltonian:
+\[
+H(x, u, p) = L(x, u) + p^\top f(x, u).
+\]
+The augmented functional becomes:
+\[
+\mathcal{J}_{\text{aug}}[x, u, p] = \int_0^T \left( L(x, u) + p^\top (\dot{x} - f(x, u)) \right) dt.
+\]
+Taking the first variation yields the necessary conditions from Pontryagin's Maximum Principle:
+\[
+\begin{cases}
+\dot{x}(t) = \frac{\partial H}{\partial p} = f(x(t), u(t)), \\
+\dot{p}(t) = -\frac{\partial H}{\partial x}, \\
+0 = \frac{\partial H}{\partial u} = \frac{\partial L}{\partial u} + p^\top \frac{\partial f}{\partial u}.
+\end{cases}
+\]
+
+\textbf{Interpretation:} The optimization now considers how decisions at time \( t \) influence future states. The problem is fully coupled in time, and the system evolves according to its dynamics.
+
+\section*{Conclusion}
+
+The dynamic constraint \( \dot{x} = f(x,u) \) transforms the problem from a pointwise minimization into a structured, time-evolving control problem. The coupling between \( x \) and \( u \) over time introduces the richness and complexity of control theory.
+
+\end{document}

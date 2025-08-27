@@ -1,0 +1,48 @@
+2025-06-19 15:12:15,571 - INFO - Starting data update
+2025-06-19 15:12:15,842 - ERROR - Failed to get ticker 'AAPL' reason: Expecting value: line 1 column 1 (char 0)
+2025-06-19 15:12:15,844 - ERROR - AAPL: No timezone found, symbol may be delisted
+2025-06-19 15:12:15,857 - INFO - Successfully fetched Yahoo Finance data for AAPL
+2025-06-19 15:12:16,341 - ERROR - Error fetching Alpha Vantage data for AAPL: Thank you for using Alpha Vantage! This is a premium endpoint. You may subscribe to any of the premium plans at https://www.alphavantage.co/premium/ to instantly unlock all premium endpoints
+2025-06-19 15:12:16,542 - ERROR - Failed to get ticker 'MSFT' reason: Expecting value: line 1 column 1 (char 0)
+2025-06-19 15:12:16,543 - ERROR - MSFT: No timezone found, symbol may be delisted
+2025-06-19 15:12:16,548 - INFO - Successfully fetched Yahoo Finance data for MSFT
+2025-06-19 15:12:16,899 - ERROR - Error fetching Alpha Vantage data for MSFT: Thank you for using Alpha Vantage! This is a premium endpoint. You may subscribe to any of the premium plans at https://www.alphavantage.co/premium/ to instantly unlock all premium endpoints
+2025-06-19 15:12:17,101 - ERROR - Failed to get ticker '2222.SR' reason: Expecting value: line 1 column 1 (char 0)
+2025-06-19 15:12:17,102 - ERROR - 2222.SR: No timezone found, symbol may be delisted
+2025-06-19 15:12:17,107 - INFO - Successfully fetched Yahoo Finance data for 2222.SR
+2025-06-19 15:12:17,438 - ERROR - Error fetching Alpha Vantage data for 2222.SR: Thank you for using Alpha Vantage! This is a premium endpoint. You may subscribe to any of the premium plans at https://www.alphavantage.co/premium/ to instantly unlock all premium endpoints
+2025-06-19 15:12:17,491 - WARNING - No table found for 2222.SR on Tadawul
+2025-06-19 15:12:18,488 - ERROR - Error fetching risk-free rates: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+2025-06-19 15:12:18,488 - INFO - Data update completed
+2025-06-19 15:18:29,884 - INFO - Starting data update
+2025-06-19 15:18:30,089 - ERROR - Failed to get ticker 'AAPL' reason: Expecting value: line 1 column 1 (char 0)
+2025-06-19 15:18:30,091 - ERROR - AAPL: No timezone found, symbol may be delisted
+2025-06-19 15:18:30,094 - INFO - Successfully fetched Yahoo Finance data for AAPL
+2025-06-19 15:18:30,897 - ERROR - Error fetching Alpha Vantage data for AAPL: Thank you for using Alpha Vantage! This is a premium endpoint. You may subscribe to any of the premium plans at https://www.alphavantage.co/premium/ to instantly unlock all premium endpoints
+2025-06-19 15:18:31,099 - ERROR - Failed to get ticker 'MSFT' reason: Expecting value: line 1 column 1 (char 0)
+2025-06-19 15:18:31,100 - ERROR - MSFT: No timezone found, symbol may be delisted
+2025-06-19 15:18:31,103 - INFO - Successfully fetched Yahoo Finance data for MSFT
+2025-06-19 15:18:31,840 - ERROR - Error fetching Alpha Vantage data for MSFT: Thank you for using Alpha Vantage! This is a premium endpoint. You may subscribe to any of the premium plans at https://www.alphavantage.co/premium/ to instantly unlock all premium endpoints
+2025-06-19 15:18:32,048 - ERROR - Failed to get ticker '2222.SR' reason: Expecting value: line 1 column 1 (char 0)
+2025-06-19 15:18:32,049 - ERROR - 2222.SR: No timezone found, symbol may be delisted
+2025-06-19 15:18:32,054 - INFO - Successfully fetched Yahoo Finance data for 2222.SR
+2025-06-19 15:18:32,455 - ERROR - Error fetching Alpha Vantage data for 2222.SR: Thank you for using Alpha Vantage! This is a premium endpoint. You may subscribe to any of the premium plans at https://www.alphavantage.co/premium/ to instantly unlock all premium endpoints
+2025-06-19 15:18:32,510 - WARNING - No table found for 2222.SR on Tadawul
+2025-06-19 15:18:32,822 - ERROR - Error fetching risk-free rates: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+2025-06-19 15:18:32,822 - INFO - Data update completed
+2025-06-19 15:23:58,380 - INFO - Starting data update
+2025-06-19 15:23:58,629 - ERROR - Failed to get ticker 'AAPL' reason: Expecting value: line 1 column 1 (char 0)
+2025-06-19 15:23:58,631 - ERROR - AAPL: No timezone found, symbol may be delisted
+2025-06-19 15:23:58,638 - INFO - Successfully fetched Yahoo Finance data for AAPL
+2025-06-19 15:23:59,329 - ERROR - Error fetching Alpha Vantage data for AAPL: Thank you for using Alpha Vantage! This is a premium endpoint. You may subscribe to any of the premium plans at https://www.alphavantage.co/premium/ to instantly unlock all premium endpoints
+2025-06-19 15:23:59,538 - ERROR - Failed to get ticker 'MSFT' reason: Expecting value: line 1 column 1 (char 0)
+2025-06-19 15:23:59,539 - ERROR - MSFT: No timezone found, symbol may be delisted
+2025-06-19 15:23:59,543 - INFO - Successfully fetched Yahoo Finance data for MSFT
+2025-06-19 15:23:59,942 - ERROR - Error fetching Alpha Vantage data for MSFT: Thank you for using Alpha Vantage! This is a premium endpoint. You may subscribe to any of the premium plans at https://www.alphavantage.co/premium/ to instantly unlock all premium endpoints
+2025-06-19 15:24:00,141 - ERROR - Failed to get ticker '2222.SR' reason: Expecting value: line 1 column 1 (char 0)
+2025-06-19 15:24:00,142 - ERROR - 2222.SR: No timezone found, symbol may be delisted
+2025-06-19 15:24:00,145 - INFO - Successfully fetched Yahoo Finance data for 2222.SR
+2025-06-19 15:24:00,686 - ERROR - Error fetching Alpha Vantage data for 2222.SR: Thank you for using Alpha Vantage! This is a premium endpoint. You may subscribe to any of the premium plans at https://www.alphavantage.co/premium/ to instantly unlock all premium endpoints
+2025-06-19 15:24:00,756 - WARNING - No table found for 2222.SR on Tadawul
+2025-06-19 15:24:01,586 - ERROR - Error fetching risk-free rates: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+2025-06-19 15:24:01,587 - INFO - Data update completed

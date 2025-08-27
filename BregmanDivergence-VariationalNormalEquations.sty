@@ -1,0 +1,66 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+\usepackage{geometry}
+\geometry{margin=1in}
+\title{Bregman Divergences and Projection: A Geometric View of Least Squares and Kernel Regression}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{1. Bregman Divergence: General Definition}
+Let \( \phi: \mathbb{R}^d \to \mathbb{R} \) be a strictly convex, differentiable function. The Bregman divergence associated with \( \phi \) is defined as:
+\[
+D_\phi(x \| y) = \phi(x) - \phi(y) - \langle \nabla \phi(y), x - y \rangle
+\]
+This measures the difference between the value of \( \phi(x) \) and the first-order Taylor expansion of \( \phi \) at \( y \), evaluated at \( x \).
+
+\section*{2. Projection via Bregman Divergence}
+Given a convex set \( \mathcal{C} \subset \mathbb{R}^d \), the Bregman projection of \( x \) onto \( \mathcal{C} \) is:
+\[
+\hat{x} = \arg\min_{z \in \mathcal{C}} D_\phi(z \| x)
+\]
+The optimality condition (variational inequality) is:
+\[
+\langle \nabla \phi(x) - \nabla \phi(\hat{x}), z - \hat{x} \rangle \leq 0 \quad \forall z \in \mathcal{C}
+\]
+
+\section*{3. Euclidean Case: Least Squares}
+Let \( \phi(x) = \frac{1}{2} \|x\|^2 \). Then:
+\[
+\nabla \phi(x) = x \quad \text{and} \quad D_\phi(x \| y) = \frac{1}{2} \|x - y\|^2
+\]
+The projection condition becomes:
+\[
+\langle x - \hat{x}, z - \hat{x} \rangle \leq 0 \quad \forall z \in \mathcal{C}
+\]
+If \( \mathcal{C} \) is the column space of a matrix \( X \), this yields the normal equations:
+\[
+X^\top X \hat{\beta} = X^\top y
+\]
+
+\section*{4. Kernel Regression as Projection in RKHS}
+Let \( k(x, x') \) be a positive definite kernel with associated Gram matrix \( K \). Consider the function:
+\[
+f(x) = \sum_{i=1}^n \alpha_i k(x, x_i)
+\]
+The kernel ridge regression problem:
+\[
+\min_\alpha \|K \alpha - y\|^2
+\]
+has solution:
+\[
+K \alpha = y
+\]
+This is the projection of \( y \in \mathbb{R}^n \) onto the image of the kernel operator. It is a special case of Bregman projection with \( \phi(f(x)) = \frac{1}{2} \sum_i f(x_i)^2 \).
+
+\section*{5. Summary}
+\begin{itemize}
+  \item Bregman divergences generalize distance by using a convex generator \( \phi \).
+  \item Least squares is a Bregman projection with a quadratic generator.
+  \item Normal equations and kernel regression equations are both special cases of this projection principle.
+  \item Kernel regression uses squared loss in an RKHS, making \( K \alpha = y \) a projection in Hilbert space.
+\end{itemize}
+
+\end{document}

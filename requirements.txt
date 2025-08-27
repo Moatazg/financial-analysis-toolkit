@@ -1,0 +1,12 @@
+ace_tools
+alpha_vantage
+beautifulsoup4
+matplotlib
+numpy
+pandas
+requests
+schedule
+scikit-learn
+scipy
+selenium
+yfinance

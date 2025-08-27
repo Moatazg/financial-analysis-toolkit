@@ -1,0 +1,56 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+
+\title{Conditional Expectation and Prediction}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{1. Conditional Expectation: Definition}
+
+Let \( X \) and \( Y \) be random variables on a probability space. The \textbf{conditional expectation} of \( Y \) given \( X \), denoted \( \mathbb{E}[Y \mid X] \), is a random variable defined such that for any measurable function \( g \),
+\[
+\mathbb{E}[Y \cdot g(X)] = \mathbb{E}[\mathbb{E}[Y \mid X] \cdot g(X)].
+\]
+
+Intuitively, \( \mathbb{E}[Y \mid X] \) represents the best estimate of \( Y \) given the information in \( X \).
+
+\section*{2. Conditional Expectation as a Predictor}
+
+When using squared loss, the optimal prediction of \( Y \) given \( X \) is
+\[
+g^*(X) = \mathbb{E}[Y \mid X],
+\]
+which minimizes the expected squared error:
+\[
+\mathbb{E}[(Y - g(X))^2].
+\]
+
+This is the foundation of regression. Given data sampled from the joint distribution of \( (X, Y) \), one seeks to approximate this conditional expectation function.
+
+\section*{3. Interpretation in Data}
+
+Given a dataset \( \{(x_i, y_i)\}_{i=1}^n \), we cannot observe the true \( \mathbb{E}[Y \mid X] \), but we can approximate it by solving the empirical risk minimization problem:
+\[
+\min_{g \in \mathcal{H}} \frac{1}{n} \sum_{i=1}^n (y_i - g(x_i))^2.
+\]
+
+This yields an estimate \( \hat{g}(x) \approx \mathbb{E}[Y \mid X = x] \). Common methods for this include linear regression, kernel methods, nearest neighbors, and neural networks.
+
+\section*{4. The Role of the Random Variable}
+
+The quantity \( (Y - g(X))^2 \) is itself a random variable defined on the same probability space. Its expectation quantifies the average prediction error. Minimizing this expectation over a class of functions leads to the optimal predictor under squared loss.
+
+\section*{5. Summary}
+
+\begin{itemize}
+  \item \( \mathbb{E}[Y \mid X] \) is the optimal predictor of \( Y \) given \( X \) under squared loss.
+  \item It is a random variable measurable with respect to \( X \).
+  \item In practice, we estimate it from data using machine learning models trained by minimizing empirical squared error.
+  \item This idea underpins most supervised learning methods in regression.
+\end{itemize}
+
+\end{document}

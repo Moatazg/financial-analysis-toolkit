@@ -1,0 +1,75 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+\begin{document}
+
+\section*{Dynamic Programming as a Generalization of the Calculus of Variations}
+
+\subsection*{1. Calculus of Variations as a Subset of Deterministic Dynamic Programming}
+
+The classical calculus of variations solves problems of the form:
+\[
+\min_{x(t)} \int_{t_0}^{t_1} L(x(t), \dot{x}(t)) \, dt
+\quad \text{subject to} \quad x(t_0) = x_0, \; x(t_1) = x_1.
+\]
+This is a deterministic, open-loop optimization over trajectories, often approached via the Euler--Lagrange equations.
+
+Now consider a more general deterministic control problem:
+\[
+\min_{u(\cdot)} \int_{t_0}^{t_1} L(x(t), u(t)) \, dt,
+\quad \text{subject to} \quad \dot{x}(t) = f(x(t), u(t)).
+\]
+This setting decouples \( \dot{x} \) from the control, admits more general dynamics, and allows for flexible boundary conditions. It fits directly within the dynamic programming framework and is more general than classical variational problems.
+
+\subsection*{2. Dynamic Programming Handles Much More}
+
+Dynamic programming extends beyond the scope of classical variational methods in the following ways:
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Feature} & \textbf{Calculus of Variations} & \textbf{Dynamic Programming} \\
+\hline
+Type of Control & Deterministic, trajectory-based & Feedback (state-based) policies \\
+\hline
+Uncertainty & Not included & Handles stochastic dynamics \\
+\hline
+Problem Formulation & Functional minimization & PDE for the value function \\
+\hline
+\end{tabular}
+\end{center}
+
+Dynamic programming can handle:
+\begin{itemize}
+    \item Stochastic systems (via expectations),
+    \item Infinite-horizon problems,
+    \item State/control constraints,
+    \item Optimal stopping or switching,
+    \item Game-theoretic formulations.
+\end{itemize}
+
+These features are beyond the traditional reach of the classical calculus of variations unless the framework is significantly extended (e.g., stochastic calculus, variational inequalities, or generalized control theory).
+
+\subsection*{3. So Is DP a True Generalization?}
+
+Yes, and in the following precise sense:
+
+\begin{quote}
+Any classical calculus of variations problem can be phrased as a dynamic programming problem.\\
+However, \textbf{not all dynamic programming problems can be expressed using the calculus of variations}, at least not without substantial reformulation or extension.
+\end{quote}
+
+\subsection*{4. Summary}
+
+\textbf{Dynamic programming generalizes the calculus of variations} because:
+\begin{itemize}
+    \item It subsumes variational problems as a special deterministic case,
+    \item It introduces value functions that encode entire families of problems parametrized by state and time,
+    \item It handles uncertainty, feedback policies, and richer constraints,
+    \item And it provides a PDE-based formulation (the HJB equation) that is more computationally and conceptually flexible in many modern contexts.
+\end{itemize}
+
+\end{document}
